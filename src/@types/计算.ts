@@ -5,6 +5,19 @@ import { 角色基础属性类型 } from '@/@types/角色'
 import { 增益选项数据类型 } from './团队增益'
 import { 装备信息数据类型 } from './装备'
 
+export interface 秒伤计算基础数据 {
+  当前装备信息: 装备信息数据类型
+  当前目标: 目标属性类型
+  技能数据映射: Map<string, 技能基础数据模型>
+  增益启用: boolean
+  增益数据: 增益选项数据类型
+  团队快照计算列表: any[]
+  实际计算循环详情?: 循环详情
+  奇穴数据: string[]
+  心法名称?: string
+  特殊配置?: Record<string, any>
+}
+
 export interface 完整技能伤害入参类型 {
   当前技能属性: 技能基础数据模型
   最终人物属性: 角色基础属性类型

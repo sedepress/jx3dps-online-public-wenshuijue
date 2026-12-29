@@ -6,6 +6,8 @@ import { 计算公式计算类型 } from './伤害计算'
  * @description 描述技能的基础数据，为后续技能计算提供基础属性
  */
 export interface 技能基础数据模型 {
+  /** 已结算的技能面板数据；仍交由统一期望伤害公式计算。 */
+  期望计算参数?: Partial<import('./计算').完整技能伤害入参类型>
   /**
    * @name 技能ID
    * @description 技能ID
@@ -119,8 +121,9 @@ export interface 技能基础数据模型 {
   技能依赖奇穴?: string
 }
 
-export interface 技能等级数据类型
-  extends Partial<Omit<技能基础数据模型, '技能伤害系数' | '基础伤害_基础值' | '基础伤害_浮动值'>> {
+export interface 技能等级数据类型 extends Partial<
+  Omit<技能基础数据模型, '技能伤害系数' | '基础伤害_基础值' | '基础伤害_浮动值'>
+> {
   /**
    * @name 技能伤害系数
    * @description 游戏面板技能伤害 / 角色面板攻击

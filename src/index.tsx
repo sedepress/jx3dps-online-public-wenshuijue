@@ -16,7 +16,6 @@ import { 清理旧版本缓存 } from './工具函数/init/清理旧版本缓存
 清理旧版本缓存()
 
 // 懒加载组件
-const 登录 = React.lazy(() => import('./页面/登录/index'))
 const 计算器 = React.lazy(() => import('./页面/计算器/index'))
 const 加载功能说明页 = () => import('./页面/功能说明')
 const 功能说明页 = () => <异步内容 加载={加载功能说明页} 参数={{}} />
@@ -94,14 +93,7 @@ if (isLocalBuild) {
             </Suspense>
           }
         />
-        <Route
-          path='/'
-          element={
-            <Suspense fallback={<FullLoading />}>
-              <登录 />
-            </Suspense>
-          }
-        />
+        <Route path='/' element={<Navigate to='/dps/wsj' replace />} />
         <Route
           path='/dps/:xf'
           element={
@@ -150,14 +142,7 @@ if (isLocalBuild) {
             </Suspense>
           }
         />
-        <Route
-          path='/'
-          element={
-            <Suspense fallback={<FullLoading />}>
-              <登录 />
-            </Suspense>
-          }
-        />
+        <Route path='/' element={<Navigate to='/dps/wsj' replace />} />
         <Route
           path='/dps/:xf'
           element={

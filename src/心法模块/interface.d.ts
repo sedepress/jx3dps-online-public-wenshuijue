@@ -9,6 +9,14 @@ import type { 踏天配置 } from '@/功能模块/计算结果/登龙长阶/踏�
 
 // 心法配置类型
 export interface 心法配置类型 {
+  准备计算?: (
+    状态: import('@/store/data').数据模块类型,
+    参数: import('@/计算模块/计算函数').CurrentDpsFunctionProps,
+  ) => import('@/@types/计算').秒伤计算基础数据
+  秒伤取整?: '四舍五入'
+  /** 仅装配到本心法的装备条目，不修改公共装备库。 */
+  装备数据补充?: Record<string, import('@/@types/装备').装备属性信息模型[]>
+  附魔数据补充?: import('@/@types/附魔').附魔数据类型[]
   /** 按需加载推荐配装；未注册的心法保持普通登龙长阶。 */
   踏天境?: () => Promise<{ default: 踏天配置 }>
   /**
@@ -16,6 +24,7 @@ export interface 心法配置类型 {
    * @description 对应魔盒的模块负责人
    */
   模块负责人: string
+  测试?: string
   /**
    * @name 邀请使用
    */

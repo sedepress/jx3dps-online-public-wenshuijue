@@ -6,7 +6,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import styles from './index.module.less'
 import PixelHover from './PixelHover'
 import type { PixelHoverHandle } from './PixelHover'
-import 心法数据 from '@/数据/静态数据/心法数据.json'
+import 心法数据 from '@/数据/站点心法'
 import { 读取收藏门派, 写入收藏门派 } from '@/工具函数/收藏心法'
 import { 简写转心法名 } from '@/心法模块/模块工具/获取心法数据'
 

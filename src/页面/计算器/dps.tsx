@@ -30,6 +30,7 @@ dayjs.locale('zh-cn')
 
 // TODO 已更新循环列在这里
 const 已完成心法: string[] = [
+  '问水诀',
   '孤锋诀',
   '紫霞功',
   '无方',

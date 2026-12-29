@@ -3,7 +3,7 @@ import { Button, Checkbox, Form, Input, Modal, Select, Space, message } from 'an
 import { PlusOutlined, RightOutlined, UserOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/hooks'
-import 心法数据 from '@/数据/静态数据/心法数据.json'
+import 心法数据 from '@/数据/站点心法'
 import 简写映射 from '@/心法模块/简写映射.json'
 import ServerCascader from '@/组件/ServerCascader'
 import { 加载角色, 加载当前角色 } from '@/store/data'
@@ -62,7 +62,7 @@ function 角色选择() {
 
   const 当前角色项 = 注册表.列表.find((角色) => 角色.id === 当前角色?.id) || 当前角色
   const 其他角色列表 = 注册表.列表
-    .filter((角色) => 角色.id !== 当前角色?.id)
+    .filter((角色) => 角色.心法 === '问水诀' && 角色.id !== 当前角色?.id)
     .sort((甲, 乙) => Number(乙.心法 === 当前角色?.心法) - Number(甲.心法 === 当前角色?.心法))
   const 当前心法图标 = 当前角色 ? 取图标(当前角色.心法) : ''
 

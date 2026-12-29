@@ -1,0 +1,69 @@
+{
+  "source_sha256": "eed703d562ea3641a8d5382da6ec5415e1d8aabe3db7e7bb70b58ee99406e656",
+  "engine": "WPS Office for Mac",
+  "cases": [
+    {
+      "file": "01-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意截锋2+2循环",
+      "expected_dps": 34555.05526621397,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "02-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意碧归循环",
+      "expected_dps": 33504.910259493314,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "03-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意斩岳循环",
+      "expected_dps": 32794.83691823067,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "04-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意截锋3+2循环",
+      "expected_dps": 34093.66215983954,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "05-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠峰意截锋碧归循环",
+      "expected_dps": 33568.60367713918,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "06-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意截锋2+2循环",
+      "expected_dps": 37835.65348431186,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "07-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意碧归循环",
+      "expected_dps": 37456.45895930845,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "08-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意斩岳循环",
+      "expected_dps": 35485.91748270004,
+      "status": "pending_native_recalculation"
+    },
+    {
+      "file": "09-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意截锋3+2循环",
+      "expected_dps": 37201.27136054731,
+      "status": "pending_native_recalculation"
+    }
+  ]
+}

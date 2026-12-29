@@ -1,7 +1,7 @@
 import React from 'react'
 import { useSearchParams } from 'react-router-dom'
 import 功能说明 from '@/功能模块/功能说明'
-import 简写映射 from '@/心法模块/简写映射.json'
+import { 站点简写映射 as 简写映射 } from '@/数据/站点心法'
 import styles from '@/功能模块/功能说明/index.module.less'
 
 export default function 功能说明页() {

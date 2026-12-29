@@ -65,7 +65,7 @@ const 图片心法映射: Record<string, 跳转目标 | { options: 心法选项[
   yjj: 'yjj', // 易筋经（少林）
   dj: 'dj', // 毒经（五毒）
   tc: 'axzy', // 天策 → 傲血战意
-  cj: 'https://www.jx3box.com/bps/107703', // 藏剑 → 问水诀
+  cj: 'wsj', // 藏剑 → 问水诀
   gb: 'xcj', // 丐帮 → 笑尘诀
   mj: 'fysj', // 明教 → 焚影圣诀
   pl: 'lhj', // 蓬莱 → 凌海诀

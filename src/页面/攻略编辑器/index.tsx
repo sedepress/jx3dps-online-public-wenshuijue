@@ -21,7 +21,7 @@ import {
   PlusOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
-import 简写映射 from '@/心法模块/简写映射.json'
+import { 站点简写映射 as 简写映射 } from '@/数据/站点心法'
 import { 确保心法数据已加载 } from '@/数据/数据工具/获取当前数据'
 import type { 数据类型 } from '@/@types/数据'
 import { 生成id } from '@/工具函数/本地存储'
@@ -38,7 +38,7 @@ import styles from '@/功能模块/攻略编辑器/index.module.less'
 
 export default function 攻略编辑器() {
   const 参数心法 = new URLSearchParams(window.location.search).get('xf') || ''
-  const 初始心法 = 简写映射[参数心法] || (心法列表.includes(参数心法) ? 参数心法 : '凌海诀')
+  const 初始心法 = 简写映射[参数心法] || (心法列表.includes(参数心法) ? 参数心法 : '问水诀')
   const { 文档, 修改, 保存, 保存状态, 错误, 撤销重做, 可撤销, 可重做 } = use攻略草稿(初始心法)
   const [数据, 设置数据] = useState<数据类型>()
   const [加载错误, 设置加载错误] = useState('')

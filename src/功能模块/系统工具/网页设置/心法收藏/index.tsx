@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Sortable from 'sortablejs'
-import 心法数据 from '@/数据/静态数据/心法数据.json'
+import 心法数据 from '@/数据/站点心法'
 import { 读取收藏门派, 写入收藏门派 } from '@/工具函数/收藏心法'
 import styles from './index.module.less'
 

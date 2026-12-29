@@ -7,6 +7,7 @@ import { 增益选项数据类型 } from '@/@types/团队增益'
 import { 装备信息数据类型 } from '@/@types/装备'
 import { 循环技能详情, 循环详情 } from '@/@types/循环'
 import { 当前计算结果类型 } from '@/@types/输出'
+import type { 秒伤计算基础数据 } from '@/@types/计算'
 import { 技能基础数据模型 } from '@/@types/技能'
 import { 更新当前计算结果 } from '@/store/data'
 import { INT } from '@/工具函数/help'
@@ -18,9 +19,9 @@ import { 根据循环判断快照计算列表 } from './统一工具函数/增�
 import { 获取心法排除技能增益 } from './职业特殊处理/技能增益排除'
 import 循环秒伤计算 from './循环秒伤计算'
 import { 每秒郭氏帧 } from '@/数据/常量'
-import { 获取当前心法名 } from '@/数据/数据工具/获取当前数据'
+import 获取当前数据, { 获取当前心法名 } from '@/数据/数据工具/获取当前数据'
 
-interface CurrentDpsFunctionProps {
+export interface CurrentDpsFunctionProps {
   是否更新显示计算结果?: boolean // 是否更新当前dps结果
 
   更新装备信息?: 装备信息数据类型 // 传入的需要更新的装备信息
@@ -93,7 +94,9 @@ export const 秒伤计算 =
     })
 
     // 每秒dps
-    const 秒伤 = 是否郭氏计算 ? INT(总伤 / 战斗时间) : 总伤 / 战斗时间
+    const 秒伤 = 是否郭氏计算
+      ? (获取当前数据().秒伤取整 === '四舍五入' ? Math.round : INT)(总伤 / 战斗时间)
+      : 总伤 / 战斗时间
 
     const 计算结果 = { 总伤, 秒伤, 秒伤计算时间: 战斗时间, 计算结果技能列表 }
 
@@ -110,7 +113,13 @@ export const 秒伤计算 =
  * 秒伤计算的基础数据准备（与循环/时间无关的昂贵部分，只做一次）
  * 供「秒伤计算」与「计算循环秒伤曲线」复用，避免曲线计算时重复执行 setup
  */
-export const 获取秒伤计算基础 = (dispatch, getState, props: CurrentDpsFunctionProps = {}) => {
+export const 获取秒伤计算基础 = (
+  dispatch,
+  getState,
+  props: CurrentDpsFunctionProps = {},
+): 秒伤计算基础数据 => {
+  const 准备计算 = 获取当前数据().准备计算
+  if (准备计算) return 准备计算(getState().data, props)
   const {
     更新装备信息 = {},
     更新增益数据 = {},

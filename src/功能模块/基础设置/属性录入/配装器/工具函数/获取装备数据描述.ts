@@ -11,7 +11,11 @@ export const 获取装备数据描述 = (data: 装备属性信息模型, 携带�
   const { 装备增益, 装备类型, 装备特效 } = data
   const strList: string[] = []
   if (携带描述) {
-    if ([装备类型枚举.特效武器].includes(装备类型) || 装备特效 === '门派特效武器') {
+    if (
+      [装备类型枚举.特效武器].includes(装备类型) ||
+      装备特效 === '门派特效武器' ||
+      装备特效 === '武器无双特效'
+    ) {
       strList.push('特效')
     }
     if ([装备类型枚举.PVX].includes(装备类型)) {

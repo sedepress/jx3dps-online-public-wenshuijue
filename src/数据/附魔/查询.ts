@@ -1,6 +1,7 @@
 import { 附魔列表 } from './index'
 import { 附魔数据类型 } from '@/@types/附魔'
 import { 属性类型 } from '@/@types/属性'
+import 获取当前数据 from '@/数据/数据工具/获取当前数据'
 
 const ID索引 = new Map(附魔列表.map((item) => [item.id, item]))
 const 主属性列表 = [属性类型.力道, 属性类型.身法, 属性类型.元气, 属性类型.根骨]
@@ -8,7 +9,7 @@ const 心法缓存 = new Map<string, 附魔数据类型[]>()
 
 export const 根据附魔ID获取附魔数据 = (id: unknown, 部位?: string) => {
   if (typeof id !== 'number' || !Number.isSafeInteger(id)) return undefined
-  const item = ID索引.get(id)
+  const item = ID索引.get(id) || 获取当前数据().附魔数据补充?.find((x) => x.id === id)
   return item && (!部位 || item.附魔支持部位.some((part) => part === 部位)) ? item : undefined
 }
 

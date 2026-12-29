@@ -1,4 +1,4 @@
-import 简写映射 from '@/心法模块/简写映射.json'
+import { 站点简写映射 as 简写映射 } from '@/数据/站点心法'
 import { 是对象, 生成id } from '@/工具函数/本地存储'
 import { 组件目录, 节点, 新建块 } from './组件定义'
 import { 清洗富文本, 安全地址 } from './富文本转换'

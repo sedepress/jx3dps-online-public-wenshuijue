@@ -1,0 +1,152 @@
+{
+  "engine": "WPS Office for Mac (native desktop application)",
+  "method": "Original workbook copies; only C26/N23 changed; all formula caches cleared before WPS opened each file; native full recalculation requested and saved in WPS. Independent results read from WPS-written caches.",
+  "source_sha256": "eed703d562ea3641a8d5382da6ec5415e1d8aabe3db7e7bb70b58ee99406e656",
+  "checked_at": "2026-12-29T07:03:26.362Z",
+  "cases": [
+    {
+      "file": "01-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意截锋2+2循环",
+      "expected_dps": 34555.05526621397,
+      "status": "passed",
+      "native_dps": 34555.055266214,
+      "web_dps": 34555.055266213974,
+      "absolute_error": 2.9103830456733704e-11,
+      "skill_groups": 13,
+      "saved_at": "2026-11-06T07:36:08.911Z",
+      "saved_sha256": "e73474d96f208c5f41c7fad48c982b5bedfdd5f08fae586a74655d30dac77a21"
+    },
+    {
+      "file": "02-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意碧归循环",
+      "expected_dps": 33504.910259493314,
+      "status": "passed",
+      "native_dps": 33504.9102594933,
+      "web_dps": 33504.910259493314,
+      "absolute_error": 1.4551915228366852e-11,
+      "skill_groups": 13,
+      "saved_at": "2026-11-06T07:36:39.907Z",
+      "saved_sha256": "7b116e70700eb290935bf2b49714ecd255477d2dccb1c2aec09dbe181e390c3c"
+    },
+    {
+      "file": "03-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意斩岳循环",
+      "expected_dps": 32794.83691823067,
+      "status": "passed",
+      "native_dps": 32794.8369182307,
+      "web_dps": 32794.83691823068,
+      "absolute_error": 2.1827872842550278e-11,
+      "skill_groups": 12,
+      "saved_at": "2026-11-06T07:36:48.679Z",
+      "saved_sha256": "ec4408aff5acb6df54dce3e5f83c1d13f3d33e3b081df6461fa93c58d375e7db"
+    },
+    {
+      "file": "04-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠锋意截锋3+2循环",
+      "expected_dps": 34093.66215983954,
+      "status": "passed",
+      "native_dps": 34093.6621598395,
+      "web_dps": 34093.66215983954,
+      "absolute_error": 4.3655745685100555e-11,
+      "skill_groups": 13,
+      "saved_at": "2026-11-06T07:36:58.877Z",
+      "saved_sha256": "14546033ae0405420dd78fc9227cd2f0e02e2c04d6429db07389f2e03baaecbc"
+    },
+    {
+      "file": "05-紫武.xlsx",
+      "weapon": "紫武",
+      "cycle": "叠峰意截锋碧归循环",
+      "expected_dps": 33568.60367713918,
+      "status": "passed",
+      "native_dps": 33568.6036771392,
+      "web_dps": 33568.60367713918,
+      "absolute_error": 2.1827872842550278e-11,
+      "skill_groups": 9,
+      "saved_at": "2026-11-06T07:37:10.709Z",
+      "saved_sha256": "5b76d8605b835fcd9ede0c94a2060fc95cb896036da10c1fcd92e1c1358578d3"
+    },
+    {
+      "file": "06-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意截锋2+2循环",
+      "expected_dps": 37835.65348431186,
+      "status": "passed",
+      "native_dps": 37835.6534843119,
+      "web_dps": 37835.65348431186,
+      "absolute_error": 4.3655745685100555e-11,
+      "skill_groups": 14,
+      "saved_at": "2026-11-06T07:37:44.495Z",
+      "saved_sha256": "0027ed072e1e608c03426126ee60e987fbebe8e9ac858f6b7896777b8caaef62"
+    },
+    {
+      "file": "07-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意碧归循环",
+      "expected_dps": 37456.45895930845,
+      "status": "passed",
+      "native_dps": 37456.4589593085,
+      "web_dps": 37456.45895930845,
+      "absolute_error": 4.3655745685100555e-11,
+      "skill_groups": 14,
+      "saved_at": "2026-11-06T07:37:59.939Z",
+      "saved_sha256": "4d5d100cb18f88270ab68d96463e39e772ed4f267726eb28bae282c2e78c1e9f"
+    },
+    {
+      "file": "08-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意斩岳循环",
+      "expected_dps": 35485.91748270004,
+      "status": "passed",
+      "native_dps": 35485.9174827,
+      "web_dps": 35485.91748270004,
+      "absolute_error": 3.637978807091713e-11,
+      "skill_groups": 12,
+      "saved_at": "2026-11-06T07:38:16.077Z",
+      "saved_sha256": "3d8ddfc5cc64f684037fdbfff59891815579ae04ac19a81bf471ad288f245bce"
+    },
+    {
+      "file": "09-橙武.xlsx",
+      "weapon": "橙武",
+      "cycle": "叠锋意截锋3+2循环",
+      "expected_dps": 37201.27136054731,
+      "status": "passed",
+      "native_dps": 37201.2713605473,
+      "web_dps": 37201.27136054731,
+      "absolute_error": 7.275957614183426e-12,
+      "skill_groups": 14,
+      "saved_at": "2026-11-06T07:38:19.688Z",
+      "saved_sha256": "38febbfeaee1e70e923ec32c6ce27c075ba8d131ce3fced64e259028ec350370"
+    }
+  ],
+  "differences": [
+    {
+      "cycle": "叠锋意截锋2+2循环",
+      "wps_orange_minus_purple": 3280.598218097897,
+      "web_orange_minus_purple": 3280.5982180978826,
+      "absolute_error": 1.4551915228366852e-11
+    },
+    {
+      "cycle": "叠锋意碧归循环",
+      "wps_orange_minus_purple": 3951.5486998151973,
+      "web_orange_minus_purple": 3951.548699815139,
+      "absolute_error": 5.820766091346741e-11
+    },
+    {
+      "cycle": "叠锋意斩岳循环",
+      "wps_orange_minus_purple": 2691.0805644693028,
+      "web_orange_minus_purple": 2691.080564469361,
+      "absolute_error": 5.820766091346741e-11
+    },
+    {
+      "cycle": "叠锋意截锋3+2循环",
+      "wps_orange_minus_purple": 3107.609200707804,
+      "web_orange_minus_purple": 3107.6092007077677,
+      "absolute_error": 3.637978807091713e-11
+    }
+  ],
+  "max_absolute_error": 4.3655745685100555e-11
+}

@@ -6,7 +6,7 @@ import { 读取说明正文 } from './读取'
 import { 章节适用, 检索说明 } from './检索'
 import type { 说明定位, 说明正文 } from './类型'
 import 正文 from './正文'
-import 简写映射 from '@/心法模块/简写映射.json'
+import { 站点简写映射 as 简写映射 } from '@/数据/站点心法'
 import styles from './index.module.less'
 
 interface 说明参数 {

@@ -121,8 +121,10 @@ export const 计算候选收益 = async (入参: {
   dispatch: any
   旧秒伤兜底?: number
   循环覆盖?: 计算循环覆盖类型
+  已取消?: () => boolean
 }): Promise<对比结果条目[]> => {
-  const { 当前装备信息, 候选装备信息列表, dispatch, 旧秒伤兜底 = 0, 循环覆盖 } = 入参
+  const { 当前装备信息, 候选装备信息列表, dispatch, 旧秒伤兜底 = 0, 循环覆盖, 已取消 } = 入参
+  if (已取消?.()) return []
   const { 主属性 } = 获取当前数据()
   const 上下文签名 = 获取上下文签名(dispatch)
   const 让出主线程 = 创建时间片让出器()
@@ -131,7 +133,9 @@ export const 计算候选收益 = async (入参: {
 
   const 结果列表: 对比结果条目[] = []
   for (const { id, 装备信息 } of 候选装备信息列表) {
+    if (已取消?.()) break
     await 让出主线程()
+    if (已取消?.()) break
     const 新秒伤 = 缓存计算秒伤(装备信息, dispatch, 上下文签名, 循环覆盖)
     const 加速不匹配 = !新秒伤
     const 秒伤差异 = 新秒伤 ? 新秒伤 - 旧秒伤 : 0

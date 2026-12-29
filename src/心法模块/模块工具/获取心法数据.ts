@@ -1,5 +1,5 @@
 import type { 心法配置类型 } from '@/心法模块/interface'
-import 简写映射 from '../简写映射.json'
+import { 站点简写映射 as 简写映射 } from '@/数据/站点心法'
 
 // 简写 → 中文心法名（供 URL/路由层使用）
 export const 简写转心法名 = (简写: string): string | undefined => {

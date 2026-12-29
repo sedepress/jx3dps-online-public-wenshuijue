@@ -81,6 +81,8 @@ export interface 循环数据 {
 }
 
 export interface 循环详情 {
+  /** 心法循环模型已生成触发技能，不再额外追加一次触发数量。 */
+  技能数量已结算?: boolean
   /**
    * @name 覆盖率
    * 用作循环部分数据的覆盖率

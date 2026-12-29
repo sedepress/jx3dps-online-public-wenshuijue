@@ -262,6 +262,7 @@ function 装备部位选择(props: 装备部位选择入参, ref) {
         dispatch,
         旧秒伤兜底: 循环覆盖 ? undefined : 当前计算结果?.秒伤,
         循环覆盖,
+        已取消: () => 请求序号.current !== 本次序号,
       })
 
       console.log('结果', 结果)

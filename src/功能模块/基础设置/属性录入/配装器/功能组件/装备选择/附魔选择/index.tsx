@@ -107,6 +107,7 @@ function 附魔选择(props: 附魔选择入参) {
         dispatch,
         旧秒伤兜底: 循环覆盖 ? undefined : 当前计算结果?.秒伤,
         循环覆盖,
+        已取消: () => 请求序号.current !== 本次序号,
       })
 
       if (请求序号.current !== 本次序号) {

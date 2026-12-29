@@ -21,6 +21,7 @@ import 登龙长阶 from './登龙长阶'
 import { 获取文案 } from './登龙长阶/文案'
 import './index.css'
 import useCycle from '@/hooks/use-cycle'
+import { 显示战斗时间 } from './显示格式'
 import { 获取攻略组件 } from '@/功能模块/攻略/注册表'
 import 攻略弹窗 from '@/功能模块/攻略/攻略弹窗'
 import 攻略引导弹窗 from '@/功能模块/攻略/攻略引导弹窗'
@@ -294,7 +295,7 @@ function 计算结果() {
           {当前计算结果?.秒伤 ? (
             <div className='dps-number-count-time'>
               <span className={'dps-number-count-time-label'}>战斗时间：</span>
-              {当前计算结果?.秒伤计算时间}秒
+              {显示战斗时间(当前计算结果?.秒伤计算时间)}秒
             </div>
           ) : null}
         </div>

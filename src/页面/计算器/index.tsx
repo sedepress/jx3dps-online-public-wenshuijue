@@ -10,7 +10,8 @@ import { 重置背景图相关, 重新加载网页设置 } from '@/store/system'
 import 获取当前数据, { 初始化心法数据, 获取当前心法名 } from '@/数据/数据工具/获取当前数据'
 import type { 数据类型 } from '@/@types/数据'
 
-const Dps = lazy(() => import('./dps'))
+const 加载计算器界面 = () => import('./dps')
+const Dps = lazy(加载计算器界面)
 
 const 解析心法名 = (xf?: string) => {
   if (!xf || xf === 'undefined') return ''
@@ -56,6 +57,9 @@ function Web主页面() {
     }
 
     设置加载中(true)
+    // Load the shared UI while specialization/equipment data is in flight.
+    // Otherwise a direct calculator visit incurs two consecutive chunk chains.
+    void 加载计算器界面().catch(() => {})
     初始化心法数据(心法名)
       .then((数据) => {
         设置心法数据(数据)
