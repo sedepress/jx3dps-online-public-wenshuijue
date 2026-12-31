@@ -59,7 +59,7 @@ export function 准备问水诀计算(state: any, props: any) {
   const secrets = props.更新秘籍信息 ?? state.当前秘籍信息 ?? {}
   const target = 获取计算目标信息(state.当前输出计算目标名称)
   const enabled = props.更新增益启用 ?? state.增益启用
-  const buffs = { ...state.增益数据, ...props.更新增益数据 }
+  const buffs = { 团队增益: [], ...state.增益数据, ...props.更新增益数据 }
   const weapon = equipment.装备列表?.find((x) => x.装备部位 === '武器')
   const definition = 获取当前数据().装备数据?.武器?.find((x) => x.id === weapon?.id)
   const orange = definition
@@ -177,6 +177,11 @@ export function 准备问水诀计算(state: any, props: any) {
   const wrist = 装备特效数据.特效_40788?.触发技能?.技能[effects.特效_40788 || 0]
   // 巽、无修·荒均按每 240 秒 407 次命中、内置冷却 10 秒计算。
   const procCount = Math.floor(duration + 1) / (240 / 407 + 10)
+  const 飘黄层数 =
+    enabled && buffs.团队增益?.find((item) => item.增益名称 === '飘黄' && item.启用)?.层数
+  // 技能数据库 E26、技能数计算 AN74。逐云含蕊每轮 12 次，首次在第 10 秒。
+  const 飘黄伤害 =
+    Math.max(18, Math.floor(0.0020416667 * (raw.装分 || 0) - 22.9166667)) * (飘黄层数 || 0)
   const counts = new Map<number, number>(presetData.counts[preset[1]] as [number, number][])
   const map = new Map<string, any>(),
     cycle: any[] = []
@@ -185,6 +190,8 @@ export function 准备问水诀计算(state: any, props: any) {
       panel = panels[row.light ? 0 : 1],
       constant = row.buff === '恒定伤害'
     let count = counts.get(index) || 0
+    if (row.row === 82)
+      count = 飘黄伤害 ? 12 * (Math.floor((Math.floor(duration + 1) - 10) / 51.5) + 1) : 0
     if (row.row === 90) count = 暗器触发 ? procCount : 0
     if (row.row === 114) count = wrist ? procCount : 0
     const stack = row.buff.includes('叠3')
@@ -240,11 +247,13 @@ export function 准备问水诀计算(state: any, props: any) {
       )
     const shield =
       panel.f.计算目标.防御点数 *
-      (1 - (panel.f.郭氏无视防御 + panel.f.郭氏属性无视防御) / 1024 - (fog ? 461 / 1024 : 0))
+      (1 + panel.f.郭氏属性无视防御 / 1024) *
+      (1 - (panel.f.郭氏无视防御 + (fog ? 461 : 0)) / 1024)
     const strainRate =
       panel.strainRate +
       (row.buff.includes('大莺鸣') ? Math.floor(panel.strain * 0.3) / 7045.83 : 0)
     let [fixed, coefficient, weaponCoefficient] = profile.coefficients[index]
+    if (row.row === 82) fixed = 飘黄伤害
     if (row.row === 90) fixed = 暗器触发?.真实伤害 || 0
     if (row.name === '四季剑法') coefficient = (Math.max(26, frame(33, kh)) - 1) / (16 * 89.92)
     if (row.row === 114) fixed = wrist?.真实伤害 || 0

@@ -2,6 +2,7 @@ import type { 心法配置类型 } from '@/心法模块/interface'
 import { 准备问水诀计算 } from './standard'
 import metadata from './native-data.json'
 import 参考附魔 from './参考附魔'
+import { 表格增益 } from './表格增益'
 import 开荒拉满 from './开荒拉满.json'
 import 默认配装 from './默认配装.json'
 import 装备调整 from './装备调整20261119.json'
@@ -52,7 +53,12 @@ const 心法配置: 心法配置类型 = {
     配装: 默认配装,
     秘籍: 默认秘籍,
     一键附魔默认部位: {},
-    增益快捷设置数据: [{ 快捷名称: '清空增益', 阵眼: '', 小吃: [], 团队增益: [] }, 开荒拉满],
+    增益快捷设置数据: [
+      { 快捷名称: '清空增益', 阵眼: '', 小吃: [], 团队增益: [] },
+      开荒拉满,
+      表格增益('1.8'),
+      表格增益('1.5'),
+    ],
   },
   装备数据补充: { ...metadata.supplements, 武器: 装备调整.补充重剑 } as any,
   附魔数据补充: 参考附魔,
