@@ -14,6 +14,33 @@ const presetData: {
   profiles: Record<string, number[]>
 } = require('./cycle-profiles.json')
 
+// 基础面板属性 47–54 行。1280 品精六、八级孔、无附魔，含轻剑自己的六级五彩石。
+const lightBase = {
+  体质: 871,
+  身法: 404 + 38,
+  破防等级: 0,
+  武器伤害_最小值: 164,
+  武器伤害_最大值: 273,
+}
+const lightSwords: Record<string, Record<string, number>> = {
+  夜鸣: {
+    ...lightBase,
+    基础攻击: 1227 + 208,
+    会心等级: 706 + 38,
+    会心效果等级: 38,
+    无双等级: 831 + 104,
+    加速等级: 52,
+  },
+  名清: {
+    ...lightBase,
+    基础攻击: 1227 + 38 + 104,
+    会心等级: 38 + 52,
+    会心效果等级: 208,
+    无双等级: 831,
+    加速等级: 706,
+  },
+}
+
 const round = (n: number, p = 10) => Math.round(n * 10 ** p) / 10 ** p
 const secretSkill = (name: string) =>
   name.startsWith('云景') || name.startsWith('云飞')
@@ -56,13 +83,18 @@ export function 准备问水诀计算(state: any, props: any) {
     return { ...base, 技能数据映射: new Map(), 实际计算循环详情: undefined }
   const raw = equipment.装备基础属性
   let light = { ...raw }
-  const lightWeapon = {
+  const presetSword =
+    weapon &&
+    (lightSwords[equipment.轻剑方案] ||
+      (definition?.装备名称 === '夜鸣重剑' ? lightSwords.夜鸣 : undefined))
+  const lightWeapon = presetSword || {
     ...data.lightWeapon,
     无双等级: 精炼加成系数算法(装备调整.固定轻剑基础无双, 6),
   }
   if (weapon) {
     const without = 根据装备信息获取基础属性({
       ...equipment,
+      五彩石: presetSword ? '' : equipment.五彩石,
       装备列表: equipment.装备列表.filter((x) => x !== weapon),
     }).装备基础属性
     const withGear = 根据装备信息获取基础属性(equipment).装备基础属性
@@ -77,10 +109,19 @@ export function 准备问水诀计算(state: any, props: any) {
       data.lightWeapon.无双等级 -
       (精炼加成系数算法(装备调整.参考重剑基础无双, 6) - 精炼加成系数算法(416, 6))
   }
-  const gains = 获取装备增益(equipment, []).concat(enabled ? 根据增益选项获取增益集合(buffs) : [])
+  const effects = equipment.装备增益 || {}
+  const wind = 获取当前数据().装备增益数据.风特效腰坠?.[0]?.值?.[effects.风特效腰坠] || 0
+  const gains = 获取装备增益(equipment, ['风特效', '大附魔_伤腰']).concat(
+    enabled ? 根据增益选项获取增益集合(buffs) : [],
+  )
+  const adaptive = 装备特效数据.特效_38934?.算法参数?.加成数值?.[effects.特效_38934] || 0
   const panels = [light, raw].map((panel) => {
     const f = 计算增益加成后最终计算属性({ 装备基础属性: panel, 增益集合: gains, 当前目标: target })
     const p = f.最终人物属性
+    if (adaptive) p[p.会心等级 > p.破防等级 ? '会心等级' : '破防等级'] += adaptive
+    // 额外属性 147–148 行，按触发频率和 30 秒内置冷却计算覆盖率。
+    if (effects.大附魔_伤腰)
+      f.技能增伤.通用增伤 += (((10 * 0.3 + 51 * 0.7) / 1024) * 8) / (30 + 240 / (302 * 0.2))
     const agility = p.身法 + Math.floor((p.身法 * f.郭氏身法) / 1024)
     const strength = p.力道 + Math.floor((p.力道 * f.郭氏力道) / 1024)
     const attack = p.基础攻击 + Math.floor(strength * 0.19)
@@ -133,6 +174,9 @@ export function 准备问水诀计算(state: any, props: any) {
   if (!preset) return { ...base, 技能数据映射: new Map(), 实际计算循环详情: undefined }
   const duration = preset[0]
   const 暗器触发 = 装备特效数据.特效_38950?.触发技能?.技能[equipment.装备增益?.特效_38950 || 0]
+  const wrist = 装备特效数据.特效_40788?.触发技能?.技能[effects.特效_40788 || 0]
+  // 巽、无修·荒均按每 240 秒 407 次命中、内置冷却 10 秒计算。
+  const procCount = Math.floor(duration + 1) / (240 / 407 + 10)
   const counts = new Map<number, number>(presetData.counts[preset[1]] as [number, number][])
   const map = new Map<string, any>(),
     cycle: any[] = []
@@ -141,7 +185,8 @@ export function 准备问水诀计算(state: any, props: any) {
       panel = panels[row.light ? 0 : 1],
       constant = row.buff === '恒定伤害'
     let count = counts.get(index) || 0
-    if (row.row === 90) count = 暗器触发 ? Math.floor(duration + 1) / (1 / (407 / 240) + 10) : 0
+    if (row.row === 90) count = 暗器触发 ? procCount : 0
+    if (row.row === 114) count = wrist ? procCount : 0
     const stack = row.buff.includes('叠3')
       ? 3
       : row.buff.includes('叠2')
@@ -202,11 +247,11 @@ export function 准备问水诀计算(state: any, props: any) {
     let [fixed, coefficient, weaponCoefficient] = profile.coefficients[index]
     if (row.row === 90) fixed = 暗器触发?.真实伤害 || 0
     if (row.name === '四季剑法') coefficient = (Math.max(26, frame(33, kh)) - 1) / (16 * 89.92)
-    if (
-      (row.name === '昆吾·弦刃' && !equipment.装备增益?.大附魔_伤腕) ||
-      (row.name === '刃凌' && !equipment.装备增益?.大附魔_伤鞋)
-    )
-      fixed = 0
+    if (row.row === 114) fixed = wrist?.真实伤害 || 0
+    if (row.name === '昆吾·弦刃')
+      fixed = 装备特效数据.大附魔_伤腕?.触发技能?.技能[effects.大附魔_伤腕]?.真实伤害 || 0
+    if (row.name === '刃凌')
+      fixed = 装备特效数据.大附魔_伤鞋?.触发技能?.技能[effects.大附魔_伤鞋]?.真实伤害 || 0
     const damageMultiplier = row.name === '玉山揽云' ? 1.2 : 1
     const variant: any = {
       基础伤害_基础值: fixed,
@@ -220,7 +265,10 @@ export function 准备问水诀计算(state: any, props: any) {
           面板攻击: finalAttack,
           武器伤害_最小值: panel.weapon,
           武器伤害_最大值: panel.weapon,
-          破防等级: constant ? 0 : panel.overcome,
+          破防等级: constant
+            ? 0
+            : panel.overcome +
+              (row.buff.includes('风特效') ? wind * (1 + panel.f.郭氏破防等级 / 1024) : 0),
           无双等级: constant ? 0 : strainRate * 7045.83,
           会心等级: constant ? 0 : critical * 9512.91,
           会心效果等级: Math.max(0, Math.min(3, effect) - 1.75) * 3504.6,

@@ -2,7 +2,18 @@ import { 通知引导保存 } from '@/功能模块/新手引导/界面状态'
 import { CloseOutlined } from '@ant-design/icons'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import html2canvas from 'html2canvas'
-import { App, Button, Dropdown, Form, Input, message, Modal, ModalProps, Typography } from 'antd'
+import {
+  App,
+  Button,
+  Dropdown,
+  Form,
+  Select,
+  Input,
+  message,
+  Modal,
+  ModalProps,
+  Typography,
+} from 'antd'
 import { DownOutlined } from '@ant-design/icons'
 import { 装备信息数据类型, 装备位置部位枚举, 装备选择范围类型, 大附魔部位枚举 } from '@/@types/装备'
 import { useAppDispatch, useAppSelector } from '@/hooks'
@@ -708,6 +719,21 @@ function 配装器(props: ModalProps) {
           )}
           <div className='zhuangbei-input-set-modal-form-right'>
             {!移动端 && 五彩石表单}
+            {心法 === '问水诀' && (
+              <Form.Item
+                name='轻剑方案'
+                label='轻剑'
+                tooltip='夜鸣、名清均为1280品，精六、八级孔、无附魔。自动模式下夜鸣重剑搭配夜鸣轻剑，其他重剑沿用原参考轻剑。'
+              >
+                <Select
+                  options={[
+                    { value: '自动', label: '自动搭配' },
+                    { value: '夜鸣', label: '夜鸣 · 加速无双攻击（陆）' },
+                    { value: '名清', label: '名清 · 会心攻击会效（陆）' },
+                  ]}
+                />
+              </Form.Item>
+            )}
             <details className={styles.结果面板} open={!移动端}>
               <summary>面板与装备增益</summary>
               <面板展示

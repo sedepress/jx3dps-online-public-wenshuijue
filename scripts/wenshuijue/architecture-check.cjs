@@ -35,7 +35,7 @@ async function run() {
   )
   shared.完整技能伤害 = original
   assert.ok(calls > 0, 'Standard shared skill-damage formula must execute')
-  assert.ok(Math.abs(result.秒伤 - 80529.87992129785) < 1e-8)
+  assert.ok(Math.abs(result.秒伤 - 81929.56757970447) < 1e-8)
   console.log(
     'No runtime spreadsheet model; shared damage formula executed',
     calls,

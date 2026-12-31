@@ -28,9 +28,8 @@ for (const base of standard.profiles) {
   for (let cast of [20, 22])
     for (const [lk, l] of light)
       for (const [hk, h] of heavy) {
-        // Native heavy-sword haste never makes the reference light sword slower by
-        // more than 64 scaled points; include a generous band around every boundary.
-        if (h.max < l.min || h.min > l.max + 64) continue
+        // Either weapon can carry haste, including the 1280 名清 light sword.
+        if (h.max < l.min - 80 || h.min > l.max + 80) continue
         for (let delay = 0; delay < 5; delay++) {
           const input = {
             '配装计算器!N23': base.name,
