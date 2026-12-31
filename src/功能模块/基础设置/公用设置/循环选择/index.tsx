@@ -152,7 +152,7 @@ function 循环选择(props) {
                     item.提供者 || item.备注 || 快照计算列表?.length ? (
                       <div className='cycle-select-popover-content'>
                         <>
-                          {item.提供者 !== '模拟' ? (
+                          {!item.提供者 ? null : item.提供者 !== '模拟' ? (
                             <p>
                               该循环计算数据由
                               <span className='cycle-select-provider'> {item.提供者} </span>
@@ -196,7 +196,7 @@ function 循环选择(props) {
                       {item.提供者 ? (
                         <span className='cycle-select-provider'>{item.提供者}</span>
                       ) : null}
-                      <span className={cls}>{item.标记}</span>
+                      {item.标记 ? <span className={cls}>{item.标记}</span> : null}
                     </div>
                   </div>
                 </Popover>

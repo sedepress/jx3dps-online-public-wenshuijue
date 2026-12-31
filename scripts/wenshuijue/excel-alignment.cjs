@@ -116,7 +116,7 @@ require('./register.cjs')
       assert.ok(Math.abs(actual - target) < 1e-6, actual + ' != ' + target)
     near(r.秒伤, newer ? 64157.680118745164 : 67566.6573800571)
     // v1.8 的同一组增益套用两套配装，比较伤害与收益计算 AD8 的未取整值。
-    const preset = d.默认数据.增益快捷设置数据.find((x) => x.快捷名称 === 'Excel v1.8')
+    const preset = d.默认数据.增益快捷设置数据.find((x) => x.快捷名称 === '开荒拉满')
     const enabled = { 增益启用: true, 增益数据: preset }
     const buffed = calculate(enabled)
     near(buffed.秒伤, newer ? 120625.78714616182 : 123768.27255522704)
@@ -131,11 +131,6 @@ require('./register.cjs')
     assert.equal(procs[0].技能数量, 60)
     assert.ok(procs[0].技能总输出 > 0)
     near(calculate({ ...enabled, 增益启用: false }).秒伤, r.秒伤)
-    if (!newer) {
-      // v1.5 的额外属性 AK110 使用后来修正的每层 3 点无双。
-      const old = d.默认数据.增益快捷设置数据.find((x) => x.快捷名称.startsWith('Excel v1.5'))
-      near(calculate({ 增益启用: true, 增益数据: old }).秒伤, 104520.50286600014)
-    }
     console.log(轻剑方案, 'v1.8 buffs', buffed.秒伤)
     const contribution = (name) =>
       r.计算结果技能列表

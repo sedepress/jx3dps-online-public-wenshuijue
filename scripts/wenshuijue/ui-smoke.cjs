@@ -53,6 +53,11 @@ async function run() {
     timeout: 10000,
   })
   fireEvent.click(container.querySelector('#Guide_12'))
+  assert.deepEqual(
+    data.默认数据.增益快捷设置数据.map((x) => x.快捷名称),
+    ['清空增益', '开荒拉满'],
+  )
+  assert.equal(container.querySelector('.cycle-select-item')?.textContent, '叠锋意碧归循环')
   const preset = data.默认数据.增益快捷设置数据.find((item) => item.快捷名称 === '开荒拉满')
   for (const section of ['.zengyi-title-text', '.tuandui-zengyi-header']) {
     const button = within(container.querySelector(section)).getByRole('button', {
@@ -69,28 +74,10 @@ async function run() {
     小吃: preset.小吃,
     团队增益: preset.团队增益,
   })
-  for (const section of ['.zengyi-title-text', '.tuandui-zengyi-header']) {
-    const button = within(container.querySelector(section)).getByRole('button', {
-      name: '快捷设置',
-    })
-    fireEvent.mouseEnter(button)
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'Excel v1.8' }))
-    fireEvent.mouseLeave(button)
-    await waitFor(() => assert.ok(!screen.queryByRole('menuitem', { name: 'Excel v1.8' })))
-  }
-  const excel = data.默认数据.增益快捷设置数据.find((x) => x.快捷名称 === 'Excel v1.8')
-  assert.deepEqual(store.getState().data.增益数据, {
-    阵眼: excel.阵眼,
-    小吃: excel.小吃,
-    团队增益: excel.团队增益,
-  })
   const toggle = container.querySelector('#Guide_14 input')
   if (!toggle.checked) fireEvent.click(toggle)
-  await waitFor(() => assert.ok(Number(container.querySelector('#Guide_8').textContent) > 83142))
-  console.log(
-    'Excel v1.8 default gear, zero delay',
-    container.querySelector('#Guide_8').textContent,
-  )
+  await waitFor(() => assert.ok(Number(container.querySelector('#Guide_8').textContent) === 157797))
+  console.log('开荒拉满 default gear, zero delay', container.querySelector('#Guide_8').textContent)
   fireEvent.click(toggle)
   await waitFor(() => assert.equal(container.querySelector('#Guide_8').textContent, '83142'))
   unmount()
