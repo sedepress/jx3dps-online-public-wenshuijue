@@ -1,3 +1,4 @@
+import { 试炼项链加成 } from './试炼特效'
 import 获取当前数据 from '@/数据/数据工具/获取当前数据'
 import { 获取计算目标信息 } from '@/计算模块/统一工具函数/工具函数'
 import { 获取装备增益, 根据增益选项获取增益集合 } from '@/计算模块/统一工具函数/增益计算函数'
@@ -23,6 +24,15 @@ const lightBase = {
   武器伤害_最大值: 273,
 }
 const lightSwords: Record<string, Record<string, number>> = {
+  柳浪闻泉: {
+    ...lightBase,
+    基础攻击: 1227 + 38 + 208,
+    会心等级: 0,
+    会心效果等级: 0,
+    破防等级: 706 + 38,
+    无双等级: 831 + 104,
+    加速等级: 52,
+  },
   夜鸣: {
     ...lightBase,
     基础攻击: 1227 + 208,
@@ -86,7 +96,11 @@ export function 准备问水诀计算(state: any, props: any) {
   const presetSword =
     weapon &&
     (lightSwords[equipment.轻剑方案] ||
-      (definition?.装备名称 === '夜鸣重剑' ? lightSwords.夜鸣 : undefined))
+      (definition?.装备名称 === '铸山沉铁'
+        ? lightSwords.柳浪闻泉
+        : definition?.装备名称 === '夜鸣重剑'
+          ? lightSwords.夜鸣
+          : undefined))
   const lightWeapon = presetSword || {
     ...data.lightWeapon,
     无双等级: 精炼加成系数算法(装备调整.固定轻剑基础无双, 6),
@@ -111,14 +125,48 @@ export function 准备问水诀计算(state: any, props: any) {
   }
   const effects = equipment.装备增益 || {}
   const wind = 获取当前数据().装备增益数据.风特效腰坠?.[0]?.值?.[effects.风特效腰坠] || 0
-  const gains = 获取装备增益(equipment, ['风特效', '大附魔_伤腰']).concat(
+  // 附魔库 Q94:Q98 以重剑的常驻属性判定，鞋子触发不能提前计入项链层数。
+  const { 特效_38939, 特效_38944, ...常驻 } = effects
+  const gains = 获取装备增益({ ...equipment, 装备增益: 常驻 }, ['风特效', '大附魔_伤腰']).concat(
     enabled ? 根据增益选项获取增益集合(buffs) : [],
   )
   const adaptive = 装备特效数据.特效_38934?.算法参数?.加成数值?.[effects.特效_38934] || 0
-  const panels = [light, raw].map((panel) => {
-    const f = 计算增益加成后最终计算属性({ 装备基础属性: panel, 增益集合: gains, 当前目标: target })
+  const rate = (haste: number) =>
+    Math.min(256, Math.floor((haste * 1024) / 10107.9) + (talents.includes('如风') ? 82 : 0))
+  const frame = (base: number, k: number) => Math.floor((base * 1024) / (1024 + k))
+  const stats = [light, raw].map((panel) =>
+    计算增益加成后最终计算属性({ 装备基础属性: panel, 增益集合: gains, 当前目标: target }),
+  )
+  const heavy = stats[1].最终人物属性
+  const crit =
+    heavy.会心等级 +
+    Math.floor((heavy.身法 + Math.floor((heavy.身法 * stats[1].郭氏身法) / 1024)) * 0.25)
+  const pierce =
+    heavy.破防等级 +
+    Math.floor((heavy.力道 + Math.floor((heavy.力道 * stats[1].郭氏力道) / 1024)) * 0.06)
+  const hatCrit = crit >= pierce ? adaptive : 0
+  const hatPierce = pierce >= crit ? adaptive : 0
+  const necklace = 试炼项链加成(
+    pierce + hatPierce,
+    crit + hatCrit,
+    effects.特效_38946,
+    effects.特效_38945,
+  )
+  // 鞋子触发值在通用数据中按 50% 常驻折算，问水诀附魔库 K92、K93 按 10/21 计算。
+  const shoeCrit = ((装备特效数据.特效_38939?.常驻数值?.[0].值[特效_38939] || 0) * 20) / 21
+  const shoePierce = ((装备特效数据.特效_38944?.常驻数值?.[0].值[特效_38944] || 0) * 20) / 21
+  // 加速 P24 以重剑加速等级选持续时间，冷却额外加半个重剑公共调息。
+  const haste = heavy.加速等级
+  const durationFrames = haste >= 1452 ? 176 : haste >= 928 ? 160 : haste >= 445 ? 120 : 96
+  const rangedPower = 装备特效数据.特效_46727?.加速增益?.加成数值?.[effects.特效_46727] || 0
+  const rangedAttack =
+    (rangedPower * durationFrames) / (320 + Math.max(19, frame(24, rate(haste))) / 2)
+  const panels = stats.map((f) => {
     const p = f.最终人物属性
-    if (adaptive) p[p.会心等级 > p.破防等级 ? '会心等级' : '破防等级'] += adaptive
+    p.会心等级 += hatCrit + shoeCrit
+    p.破防等级 += hatPierce + shoePierce
+    p.基础攻击 += necklace.攻击 + rangedAttack
+    p.无双等级 += necklace.无双
     // 额外属性 147–148 行，按触发频率和 30 秒内置冷却计算覆盖率。
     if (effects.大附魔_伤腰)
       f.技能增伤.通用增伤 += (((10 * 0.3 + 51 * 0.7) / 1024) * 8) / (30 + 240 / (302 * 0.2))
@@ -155,11 +203,8 @@ export function 准备问水诀计算(state: any, props: any) {
         2,
     }
   })
-  const rate = (p: any) =>
-    Math.min(256, Math.floor((p.p.加速等级 * 1024) / 10107.9) + (talents.includes('如风') ? 82 : 0))
-  const frame = (base: number, k: number) => Math.floor((base * 1024) / (1024 + k))
-  const kl = rate(panels[0]),
-    kh = rate(panels[1])
+  const kl = rate(panels[0].p.加速等级),
+    kh = rate(panels[1].p.加速等级)
   const lk = [Math.max(19, frame(24, kl)), frame(21, kl)].join(',')
   const hk = [
     Math.max(19, frame(24, kh)),

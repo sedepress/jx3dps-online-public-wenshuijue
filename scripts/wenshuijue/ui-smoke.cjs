@@ -38,7 +38,7 @@ async function run() {
       React.createElement(心法Provider, { value: data }, React.createElement(Page)),
     ),
   )
-  await waitFor(() => screen.getByText('81930'), { timeout: 15000 })
+  await waitFor(() => screen.getByText('81790'), { timeout: 15000 })
   assert.ok(container.querySelector('.basic-set'))
   assert.ok(container.querySelector('.dps'))
   assert.equal(container.querySelector('.wsj-page'), null)
@@ -49,7 +49,7 @@ async function run() {
   const { 秒伤计算 } = require('../../src/计算模块/计算函数')
   store.dispatch(actions.更新网络延迟(0))
   store.dispatch(秒伤计算({ 是否更新显示计算结果: true }))
-  await waitFor(() => assert.equal(container.querySelector('#Guide_8')?.textContent, '83142'), {
+  await waitFor(() => assert.equal(container.querySelector('#Guide_8')?.textContent, '83000'), {
     timeout: 10000,
   })
   fireEvent.click(container.querySelector('#Guide_12'))
@@ -76,10 +76,10 @@ async function run() {
   })
   const toggle = container.querySelector('#Guide_14 input')
   if (!toggle.checked) fireEvent.click(toggle)
-  await waitFor(() => assert.ok(Number(container.querySelector('#Guide_8').textContent) === 157797))
+  await waitFor(() => assert.ok(Number(container.querySelector('#Guide_8').textContent) === 157523))
   console.log('开荒拉满 default gear, zero delay', container.querySelector('#Guide_8').textContent)
   fireEvent.click(toggle)
-  await waitFor(() => assert.equal(container.querySelector('#Guide_8').textContent, '83142'))
+  await waitFor(() => assert.equal(container.querySelector('#Guide_8').textContent, '83000'))
   unmount()
   console.log(
     'Shared template DOM passed: layout, default DPS, secrets drawer, delay recompute, progression presets',
